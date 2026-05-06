@@ -1,0 +1,25 @@
+<section id="servicesSection" class="services-section text-center">
+
+  <div class="container">
+
+    <h2 class="services-title text-primary reveal">
+      Our Services
+    </h2>
+
+    <p class="services-desc text-secondary mt-1 reveal">
+      Comprehensive digital solutions tailored to your needs
+    </p>
+
+    <div class="row justify-content-center g-4">
+
+      <div class="col-12 col-sm-6 col-md-4" *ngFor="let item of services; let i = index">
+
+        <app-card class="reveal-card" [style.transitionDelay]="i * 300 + 'ms'" [title]="item.title" [desc]="item.desc">
+        </app-card>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>

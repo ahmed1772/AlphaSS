@@ -1,0 +1,32 @@
+.service-card {
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 320px;
+  background-color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+}
+
+.image-placeholder {
+  height: 150px;
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-title {
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+.card-text {
+  color: #6c757d;
+  line-height: 1.6;
+}

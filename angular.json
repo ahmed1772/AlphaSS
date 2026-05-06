@@ -21,9 +21,13 @@
                 "input": "public"
               }
             ],
-            "styles": [
+            "styles": [ "./node_modules/@fortawesome/fontawesome-free/css/all.min.css",
+              "./node_modules/bootstrap/dist/css/bootstrap.min.css",
               "src/styles.css"
             ],
+            "scripts": 
+            [
+              "./node_modules/bootstrap/dist/js/bootstrap.min.js"],
             "server": "src/main.server.ts",
             "outputMode": "server",
             "ssr": {
@@ -86,5 +90,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "77f77f4f-f80b-4e2e-89ac-539899e9c7ff"
   }
 }

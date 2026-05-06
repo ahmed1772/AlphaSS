@@ -1,0 +1,82 @@
+.theme-toggle {
+  cursor: pointer;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.theme-toggle:hover {
+  color: rgba(255, 193, 7, 0.7);
+  transform: scale(1.2);
+}
+
+.dark-mode .theme-toggle,
+.dark-mode .fa-user,
+.dark-mode .fa-bell {
+  color: white !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.navbar-animate {
+  transform: translateY(-30px);
+  opacity: 0;
+  animation: navDrop 1.5s ease-out forwards;
+}
+
+@keyframes navDrop {
+  0% {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.navbar-nav {
+  align-items: center;
+  gap: 15px;
+}
+
+.navbar .nav-link {
+  cursor: pointer !important;
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+  color: #0d6efd;
+  transform: translateY(-2px);
+}
+
+.navbar .nav-link.active {
+  color: #0d6efd;
+  font-weight: 600;
+}
+
+.navbar .nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #0d6efd;
+  border-radius: 2px;
+}
+
+.navbar i {
+  cursor: pointer !important;
+  transition: 0.3s;
+}
+
+.navbar i:hover {
+  transform: scale(1.2);
+  color: #0d6efd;
+}
