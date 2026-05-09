@@ -38,25 +38,9 @@ export class Ourservices {
     }
   ];
 
-  @HostListener('window:scroll', [])
-  onScroll() {
-    this.checkScroll();
-  }
-
-  checkScroll() {
+  ngOnInit() {
+    // Reveal everything immediately without scroll dependency
     const elements = document.querySelectorAll('.reveal, .reveal-card');
-
-    elements.forEach((el: any) => {
-      const rect = el.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-
-      const isVisible = rect.top < windowHeight - 100 && rect.bottom > 0;
-
-      if (isVisible) {
-        el.classList.add('show');
-      } else {
-        el.classList.remove('show');
-      }
-    });
+    elements.forEach((el: any) => el.classList.add('show'));
   }
 }

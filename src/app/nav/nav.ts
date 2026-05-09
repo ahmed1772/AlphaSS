@@ -10,7 +10,6 @@ import { Component, HostListener } from '@angular/core';
 export class Nav {
 
   activeSection: string = 'homeSection';
-
   scrollProgress: number = 0;
 
   toggleTheme() {
@@ -24,9 +23,15 @@ export class Nav {
 
     this.activeSection = sectionId;
 
-    el.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
+    const yOffset = -80; // عشان الـ navbar fixed
+    const y =
+      el.getBoundingClientRect().top +
+      window.pageYOffset +
+      yOffset;
+
+    window.scrollTo({
+      top: y,
+      behavior: 'smooth'
     });
   }
 
@@ -42,7 +47,7 @@ export class Nav {
       'contactSection'
     ];
 
-    // 🔵 Active section tracking
+    const offset = window.innerHeight / 2;
     let current = this.activeSection;
 
     for (const id of sections) {
@@ -52,7 +57,7 @@ export class Nav {
 
       const rect = el.getBoundingClientRect();
 
-      if (rect.top <= 150 && rect.bottom >= 150) {
+      if (rect.top <= offset && rect.bottom >= offset) {
         current = id;
         break;
       }
@@ -60,12 +65,11 @@ export class Nav {
 
     this.activeSection = current;
 
-    // 🔵 Scroll progress calculation
     const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const docHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
 
-    this.scrollProgress = docHeight > 0
-      ? (scrollTop / docHeight) * 100
-      : 0;
+    this.scrollProgress =
+      docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
   }
 }

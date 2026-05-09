@@ -1,9 +1,11 @@
 <div class="scroll-progress" [style.width.%]="scrollProgress"></div>
-<nav class="navbar navbar-animate navbar-expand-lg bg-body-tertiary position-fixed w-100 z-3">
+<nav class="navbar navbar-animate navbar-expand-lg bg-body-tertiary position-fixed w-100">
 
   <div class="container-fluid">
 
-    <a class="navbar-brand" href="#">Logo</a>
+    <a class="navbar-brand" href="#">
+      <img src="AlphaLogo.png" alt="AlphaSS Logo" class="nav-logo">
+    </a>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText">
       <span class="navbar-toggler-icon"></span>
@@ -14,49 +16,39 @@
       <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3 align-items-center">
 
         <li class="nav-item">
-          <a class="nav-link"
-             (click)="scrollTo('homeSection')"
-             [class.active]="activeSection === 'homeSection'">
+          <a class="nav-link" (click)="scrollTo('homeSection')" [class.active]="activeSection === 'homeSection'">
             Home
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link"
-             (click)="scrollTo('whoSection')"
-             [class.active]="activeSection === 'whoSection'">
+          <a class="nav-link" (click)="scrollTo('whoSection')" [class.active]="activeSection === 'whoSection'">
             About
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link"
-             (click)="scrollTo('servicesSection')"
-             [class.active]="activeSection === 'servicesSection'">
+          <a class="nav-link" (click)="scrollTo('servicesSection')"
+            [class.active]="activeSection === 'servicesSection'">
             Services
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link"
-             (click)="scrollTo('portfolioSection')"
-             [class.active]="activeSection === 'portfolioSection'">
+          <a class="nav-link" (click)="scrollTo('portfolioSection')"
+            [class.active]="activeSection === 'portfolioSection'">
             Portfolio
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link"
-             (click)="scrollTo('teamSection')"
-             [class.active]="activeSection === 'teamSection'">
+          <a class="nav-link" (click)="scrollTo('teamSection')" [class.active]="activeSection === 'teamSection'">
             Team
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link"
-             (click)="scrollTo('contactSection')"
-             [class.active]="activeSection === 'contactSection'">
+          <a class="nav-link" (click)="scrollTo('contactSection')" [class.active]="activeSection === 'contactSection'">
             Contact
           </a>
         </li>

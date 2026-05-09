@@ -1,0 +1,57 @@
+<section id="testimonialsSection" class="testimonials-section">
+
+  <div class="container">
+
+    <h2 class="section-title reveal">
+      What Our Clients Say
+    </h2>
+
+    <p class="section-subtitle reveal">
+      Trusted by businesses worldwide
+    </p>
+
+    <div class="testimonial-slider">
+
+      <div
+        class="testimonial-card"
+        *ngFor="let item of testimonials; let i = index"
+        [class.active]="i === currentIndex"
+      >
+
+        <div class="quote-icon">
+          <i class="fa-solid fa-quote-left"></i>
+        </div>
+
+        <p class="testimonial-text">
+          {{ item.text }}
+        </p>
+
+        <div class="client-info">
+
+          <img [src]="item.image" alt="client">
+
+          <div>
+            <h5>{{ item.name }}</h5>
+            <span>{{ item.role }}</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="slider-dots">
+
+      <span
+        *ngFor="let item of testimonials; let i = index"
+        [class.active]="i === currentIndex"
+        (click)="setSlide(i)"
+      >
+      </span>
+
+    </div>
+
+  </div>
+
+</section>

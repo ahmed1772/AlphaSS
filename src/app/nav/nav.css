@@ -19,10 +19,55 @@ html {
   scroll-behavior: smooth;
 }
 
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(to right, #0d6efd, #0dcaf0);
+  z-index: 10000;
+  transition: width 0.2s ease;
+  box-shadow: 0 0 10px rgba(13, 110, 253, 0.5);
+}
+
+.navbar,
+.navbar-animate {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+
 .navbar-animate {
   transform: translateY(-30px);
   opacity: 0;
   animation: navDrop 1.5s ease-out forwards;
+}
+
+.navbar-brand {
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  margin-left: 15px; /* Move a little bit to the right */
+}
+
+.nav-logo {
+  height: 35px;
+  width: auto;
+  object-fit: contain;
+  transition: all 0.3s ease;
+  mix-blend-mode: multiply; /* Helps remove white background on light surfaces */
+}
+
+.nav-logo:hover {
+  /* Scale and effects removed as requested */
 }
 
 @keyframes navDrop {
@@ -79,4 +124,8 @@ html {
 .navbar i:hover {
   transform: scale(1.2);
   color: #0d6efd;
+}
+
+.dark-mode .nav-logo {
+  mix-blend-mode: screen; /* Removes white background on dark surfaces */
 }

@@ -1,31 +1,34 @@
-import { Component, AfterViewInit, ElementRef } from '@angular/core';
+import {
+  Component,
+  AfterViewInit,
+  ElementRef,
+  Inject,
+  PLATFORM_ID
+} from '@angular/core';
+
+import { isPlatformBrowser } from '@angular/common';
+
+import { Testmonial } from '../testmonial/testmonial';
 
 @Component({
   selector: 'app-whoweare',
+  standalone: true,
   templateUrl: './whoweare.html',
   styleUrls: ['./whoweare.css']
 })
+
 export class Whoweare implements AfterViewInit {
 
-  constructor(private el: ElementRef) {}
+  constructor(
+    private el: ElementRef,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
   ngAfterViewInit(): void {
-    const section = this.el.nativeElement.querySelector('.who-section');
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            section.classList.add('show');
-          } else {
-            section.classList.remove('show'); 
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(section);
+    if (isPlatformBrowser(this.platformId)) {
+      const section = this.el.nativeElement.querySelector('.who-section');
+      if (section) section.classList.add('show');
+    }
   }
 
   projectsDone = 150;

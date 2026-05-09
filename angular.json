@@ -87,6 +87,13 @@
               "src/styles.css"
             ]
           }
+        },
+        "deploy": {
+          "builder": "angular-cli-ghpages:deploy",
+          "options": {
+            "dir": "dist/AlphaSS/browser",
+            "baseHref": "/AlphaSS/"
+          }
         }
       }
     }

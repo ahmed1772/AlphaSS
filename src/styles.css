@@ -2,17 +2,22 @@
   background-color: #121212;
   color: white;
 }
+
 .dark-mode .navbar {
   background-color: #1e1e1e !important;
 }
+
 .dark-mode {
   background-color: #121212;
   color: white;
 }
+
 .dark-mode .navbar {
-  background-color: #1f1f1f !important; /* رمادي غامق مريح بدل الأسود */
+  background-color: #1f1f1f !important;
+  /* رمادي غامق مريح بدل الأسود */
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
+
 .dark-mode .nav-link {
   color: #e0e0e0 !important;
 }
@@ -20,24 +25,25 @@
 .dark-mode .nav-link:hover {
   color: #ffffff !important;
 }
+
 .dark-mode .navbar-brand {
   color: #ffffff !important;
 }
+
 .reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.8s ease;
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .reveal.show {
   opacity: 1;
   transform: translateY(0);
 }
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  scroll-snap-type: y mandatory;
   overflow-y: scroll;
 }

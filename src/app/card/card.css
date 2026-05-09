@@ -30,3 +30,23 @@
   color: #6c757d;
   line-height: 1.6;
 }
+
+/* DARK MODE OVERRIDES */
+.dark-mode .service-card {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.dark-mode .card-title {
+  color: white;
+}
+
+.dark-mode .card-text {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.dark-mode .image-placeholder {
+  background-color: rgba(255, 255, 255, 0.05);
+}

@@ -1,0 +1,59 @@
+<section id="portfolioSection" class="portfolio-section">
+
+  <div class="portfolio-overlay"></div>
+
+  <div class="container">
+
+    <div class="section-header text-center">
+
+      <h2 class="section-title reveal">
+        Recent Works
+      </h2>
+
+      <p class="section-subtitle reveal">
+        Showcasing our best work and successful projects
+      </p>
+
+    </div>
+
+    <div class="portfolio-slider">
+      <div class="portfolio-track"
+           [style.transform]="'translateX(-' + currentIndex * 100 + '%)'">
+        <div class="portfolio-card" *ngFor="let item of projects">
+          <div class="project-images">
+            <img [src]="item.images[0]">
+            <img [src]="item.images[1]">
+            <img [src]="item.images[2]">
+          </div>
+          <div class="image-overlay">
+            <span class="project-category">{{ item.category }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.desc }}</p>
+            <button class="view-btn">View Project</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slider-controls-wrapper">
+      <div class="slider-controls">
+        <button class="control-btn prev" (click)="prevSlide()" aria-label="Previous Project">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        
+        <div class="slider-dots">
+          <span *ngFor="let item of projects; let i = index"
+                [class.active]="i === currentIndex"
+                (click)="goToSlide(i)">
+          </span>
+        </div>
+
+        <button class="control-btn next" (click)="nextSlide()" aria-label="Next Project">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</section>
